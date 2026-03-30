@@ -1,0 +1,446 @@
+:root {
+  --bg-top: #fff5d6;
+  --bg-bottom: #f8b78d;
+  --panel: rgba(255, 249, 239, 0.74);
+  --panel-strong: rgba(255, 249, 240, 0.96);
+  --ink: #2f1a12;
+  --muted: #755d52;
+  --accent: #cf5a33;
+  --accent-dark: #8f351e;
+  --accent-soft: #f6dcc6;
+  --gold: #f0b24f;
+  --card-front: linear-gradient(160deg, #fffdf8 0%, #ffefdb 55%, #f7d2b0 100%);
+  --card-back: linear-gradient(160deg, #bf4524 0%, #d86a33 45%, #f4a24f 100%);
+  --border: rgba(95, 48, 28, 0.14);
+  --shadow: 0 28px 80px rgba(117, 52, 24, 0.14);
+  --shadow-strong: 0 22px 55px rgba(120, 49, 22, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  position: relative;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.85), transparent 24%),
+    radial-gradient(circle at 85% 12%, rgba(255, 214, 153, 0.7), transparent 18%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  width: 260px;
+  height: 260px;
+  top: 90px;
+  left: -70px;
+  background: rgba(255, 255, 255, 0.26);
+}
+
+body::after {
+  width: 320px;
+  height: 320px;
+  right: -100px;
+  bottom: 100px;
+  background: rgba(214, 95, 55, 0.16);
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.hero,
+.controls,
+.roles-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 34px 30px;
+  border-radius: 32px;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.hero::before {
+  width: 260px;
+  height: 260px;
+  top: -110px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+}
+
+.hero::after {
+  width: 170px;
+  height: 170px;
+  left: -40px;
+  bottom: -70px;
+  background: radial-gradient(circle, rgba(240, 178, 79, 0.28), rgba(240, 178, 79, 0));
+}
+
+.eyebrow,
+.panel-kicker {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 42px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  line-height: 0.92;
+  max-width: 8ch;
+  text-wrap: balance;
+}
+
+.subtitle {
+  max-width: 760px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+.controls {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 24px;
+  padding: 22px 24px;
+  border-radius: 28px;
+}
+
+.controls label {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+select,
+button,
+input {
+  font: inherit;
+}
+
+select,
+button {
+  border-radius: 16px;
+  border: 1px solid transparent;
+  min-height: 52px;
+}
+
+select {
+  min-width: 160px;
+  padding: 0 16px;
+  background: rgba(255, 252, 245, 0.94);
+  color: var(--ink);
+  border-color: rgba(123, 64, 37, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+button {
+  padding: 0 20px;
+  background: linear-gradient(135deg, var(--accent), #ea7f46);
+  color: #fff9f5;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+  box-shadow: 0 16px 30px rgba(168, 71, 39, 0.24);
+}
+
+button:hover {
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  transform: translateY(-2px);
+  filter: saturate(1.03);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+select:focus-visible,
+button:focus-visible,
+.name-input:focus-visible {
+  outline: 3px solid rgba(216, 95, 61, 0.22);
+  outline-offset: 2px;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.player-card {
+  min-height: 290px;
+  perspective: 1200px;
+  animation: card-rise 460ms ease both;
+}
+
+.player-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 290px;
+  transform-style: preserve-3d;
+  transition: transform 650ms ease;
+}
+
+.player-card.is-flipped .player-card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 22px;
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  backface-visibility: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-front {
+  background: var(--card-front);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.card-front::before,
+.card-back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.card-front::before {
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.88), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 45%);
+}
+
+.card-back {
+  background: var(--card-back);
+  color: #fff8f4;
+  transform: rotateY(180deg);
+  box-shadow: var(--shadow-strong);
+}
+
+.card-back::before {
+  background:
+    radial-gradient(circle at top right, rgba(255, 239, 222, 0.22), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 55%);
+}
+
+.card-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.card-copy {
+  color: inherit;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+.name-input {
+  width: 100%;
+  border: 1px solid rgba(111, 60, 37, 0.14);
+  border-radius: 18px;
+  padding: 15px 16px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.card-front-actions,
+.card-back-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.hint {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.role-pill {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(255, 248, 243, 0.18);
+  border: 1px solid rgba(255, 248, 243, 0.25);
+  font-size: 0.9rem;
+  font-weight: 700;
+  backdrop-filter: blur(5px);
+}
+
+.role-name {
+  font-size: 1.95rem;
+  font-weight: 700;
+  line-height: 1.03;
+  max-width: 9ch;
+  text-wrap: balance;
+}
+
+.roles-panel {
+  margin-top: 30px;
+  padding: 26px;
+  border-radius: 32px;
+}
+
+.roles-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.roles-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.roles-hidden {
+  display: none;
+}
+
+.role-item {
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 247, 238, 0.88)),
+    var(--panel-strong);
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 32px rgba(120, 58, 24, 0.08);
+}
+
+.role-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+
+.role-item-name {
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 1.02rem;
+}
+
+.role-item-role {
+  color: var(--accent-dark);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: min(100% - 20px, 1180px);
+    padding-top: 20px;
+  }
+
+  .hero,
+  .controls,
+  .roles-panel {
+    border-radius: 22px;
+  }
+
+  .hero {
+    padding: 26px 22px;
+  }
+
+  .controls,
+  .roles-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .role-name {
+    max-width: none;
+  }
+}

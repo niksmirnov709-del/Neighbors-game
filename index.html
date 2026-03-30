@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Neighbors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">Asignador de roles</p>
+      <h1>Game Neighbors</h1>
+      <p class="subtitle">
+        Elige la cantidad de jugadores, escribe los nombres y voltea cada carta para descubrir qui&eacute;n es vecino y qui&eacute;n es v&iacute;ctima.
+      </p>
+    </section>
+
+    <section class="controls">
+      <label for="player-count">Cantidad de jugadores</label>
+      <select id="player-count" aria-label="Cantidad de jugadores"></select>
+      <button id="shuffle-btn" type="button">Repartir roles otra vez</button>
+    </section>
+
+    <section id="cards-container" class="cards-container" aria-live="polite"></section>
+
+    <section class="roles-panel">
+      <div class="roles-header">
+        <div>
+          <p class="panel-kicker">Panel de control</p>
+          <h2>Roles asignados</h2>
+        </div>
+        <button id="toggle-roles-btn" type="button">Mostrar roles</button>
+      </div>
+      <div id="roles-list" class="roles-list roles-hidden"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
