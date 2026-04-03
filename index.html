@@ -22,6 +22,7 @@
     <section class="controls">
       <label for="player-count">Cantidad de jugadores</label>
       <select id="player-count" aria-label="Cantidad de jugadores"></select>
+      <button id="active-roles-btn" type="button">Roles inactivos</button>
       <button id="shuffle-btn" type="button">Repartir roles otra vez</button>
     </section>
 
@@ -33,8 +34,20 @@
           <p class="panel-kicker">Panel de control</p>
           <h2>Roles asignados</h2>
         </div>
-        <button id="toggle-roles-btn" type="button">Mostrar roles</button>
+        <div class="panel-access">
+          <input
+            id="panel-code-input"
+            class="panel-code-input"
+            type="password"
+            inputmode="numeric"
+            maxlength="4"
+            placeholder="Codigo"
+            aria-label="Codigo del panel"
+          >
+          <button id="unlock-panel-btn" type="button">Entrar al panel</button>
+        </div>
       </div>
+      <p id="panel-message" class="panel-message">Introduce el codigo secreto para abrir el panel de roles.</p>
       <div id="roles-list" class="roles-list roles-hidden"></div>
     </section>
   </main>

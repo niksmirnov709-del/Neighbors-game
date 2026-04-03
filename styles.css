@@ -211,6 +211,16 @@ button:active {
   transform: translateY(0);
 }
 
+.controls button.is-active {
+  background: linear-gradient(135deg, #2f7e58, #4fa06f);
+  box-shadow: 0 16px 30px rgba(54, 128, 88, 0.24);
+}
+
+.roles-header button.is-active {
+  background: linear-gradient(135deg, #2f7e58, #4fa06f);
+  box-shadow: 0 16px 30px rgba(54, 128, 88, 0.24);
+}
+
 select:focus-visible,
 button:focus-visible,
 .name-input:focus-visible {
@@ -344,6 +354,33 @@ button:focus-visible,
   text-wrap: balance;
 }
 
+.subrole-copy {
+  margin-top: 12px;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: rgba(255, 245, 237, 0.92);
+}
+
+.subrole-copy span {
+  font-weight: 700;
+}
+
+.panel-code-copy {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 248, 243, 0.16);
+  border: 1px solid rgba(255, 248, 243, 0.24);
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: rgba(255, 247, 241, 0.96);
+}
+
+.panel-code-copy span {
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
 .roles-panel {
   margin-top: 30px;
   padding: 26px;
@@ -355,6 +392,29 @@ button:focus-visible,
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+}
+
+.panel-access {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.panel-code-input {
+  width: 140px;
+  min-height: 52px;
+  border: 1px solid rgba(111, 60, 37, 0.14);
+  border-radius: 16px;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.panel-message {
+  margin-top: 18px;
+  color: var(--muted);
+  line-height: 1.55;
 }
 
 .roles-list {
@@ -434,6 +494,15 @@ button:focus-visible,
   .roles-header {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .panel-access {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .panel-code-input {
+    width: 100%;
   }
 
   .cards-container {

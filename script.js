@@ -1,27 +1,74 @@
-const NEIGHBOR_TYPES = ["Profesor", "Abuelo", "Tipo amable", "Surfero"];
+const NEIGHBOR_TYPES = [
+  "Profesor",
+  "Hombre amable",
+  "Surfista",
+  "Anciano",
+  "Abuelita amable",
+  "Carpintero con hacha",
+  "Hambre sangrienta",
+  "Bicho raro",
+  "Chillador",
+  "Sheriff de la infeccion",
+];
 
 const state = {
   playerCount: 2,
   names: [],
   roles: [],
-  showRoles: false,
+  activeRoles: false,
+  panelCode: "",
+  panelUnlocked: false,
 };
 
 const playerCountSelect = document.querySelector("#player-count");
 const cardsContainer = document.querySelector("#cards-container");
 const rolesList = document.querySelector("#roles-list");
-const toggleRolesBtn = document.querySelector("#toggle-roles-btn");
 const shuffleBtn = document.querySelector("#shuffle-btn");
+const activeRolesBtn = document.querySelector("#active-roles-btn");
+const panelCodeInput = document.querySelector("#panel-code-input");
+const unlockPanelBtn = document.querySelector("#unlock-panel-btn");
+const panelMessage = document.querySelector("#panel-message");
+
+const SUBROLES = {
+  Vecino: ["Normal", "Cambiaformas"],
+  Victima: ["Normal", "Medico"],
+};
+
+function getRandomInt(max) {
+  if (max <= 0) {
+    return 0;
+  }
+
+  if (window.crypto?.getRandomValues) {
+    const randomValues = new Uint32Array(1);
+    const maxUint32 = 4294967296;
+    const limit = maxUint32 - (maxUint32 % max);
+
+    let randomNumber;
+    do {
+      window.crypto.getRandomValues(randomValues);
+      randomNumber = randomValues[0];
+    } while (randomNumber >= limit);
+
+    return randomNumber % max;
+  }
+
+  return Math.floor(Math.random() * max);
+}
 
 function shuffle(array) {
   const copy = [...array];
 
   for (let index = copy.length - 1; index > 0; index -= 1) {
-    const randomIndex = Math.floor(Math.random() * (index + 1));
+    const randomIndex = getRandomInt(index + 1);
     [copy[index], copy[randomIndex]] = [copy[randomIndex], copy[index]];
   }
 
   return copy;
+}
+
+function generatePanelCode() {
+  return String(1000 + getRandomInt(9000));
 }
 
 function getNeighborCount(playerCount) {
@@ -46,6 +93,7 @@ function createRoles(playerCount) {
     roles.push({
       label: neighborCount === 1 ? `Vecino: ${type}` : `Vecino ${index + 1}: ${type}`,
       team: "Vecino",
+      subrole: shuffle(SUBROLES.Vecino)[0],
     });
   }
 
@@ -54,6 +102,7 @@ function createRoles(playerCount) {
     roles.push({
       label: fillerRole,
       team: fillerRole,
+      subrole: shuffle(SUBROLES.Victima)[0],
     });
   }
 
@@ -76,8 +125,17 @@ function buildSelectOptions() {
 
 function renderCards() {
   cardsContainer.innerHTML = "";
+  activeRolesBtn.textContent = state.activeRoles ? "Roles activos" : "Roles inactivos";
+  activeRolesBtn.classList.toggle("is-active", state.activeRoles);
 
   state.roles.forEach((role, index) => {
+    const subroleMarkup = state.activeRoles
+      ? `<p class="subrole-copy">Rol extra: <span>${role.subrole}</span></p>`
+      : "";
+    const panelCodeMarkup = role.team === "Vecino"
+      ? `<p class="panel-code-copy">Codigo del panel: <span>${state.panelCode}</span></p>`
+      : "";
+
     const card = document.createElement("article");
     card.className = "player-card";
     card.innerHTML = `
@@ -106,6 +164,8 @@ function renderCards() {
           <div>
             <span class="role-pill">${role.team}</span>
             <p class="role-name">${role.label}</p>
+            ${subroleMarkup}
+            ${panelCodeMarkup}
           </div>
           <p class="card-copy">
             ${state.names[index] ? `${state.names[index]}, este es tu rol.` : "Este es el rol asignado a esta carta."}
@@ -140,8 +200,15 @@ function renderCards() {
 }
 
 function renderRolesPanel() {
-  rolesList.classList.toggle("roles-hidden", !state.showRoles);
-  toggleRolesBtn.textContent = state.showRoles ? "Ocultar roles" : "Mostrar roles";
+  rolesList.classList.toggle("roles-hidden", !state.panelUnlocked);
+  unlockPanelBtn.textContent = state.panelUnlocked ? "Cerrar panel" : "Entrar al panel";
+  unlockPanelBtn.classList.toggle("is-active", state.panelUnlocked);
+
+  if (state.panelUnlocked) {
+    panelMessage.textContent = "Panel desbloqueado. Aqui solo se muestran los roles principales.";
+  } else {
+    panelMessage.textContent = "Introduce el codigo secreto para abrir el panel de roles.";
+  }
 
   rolesList.innerHTML = state.roles
     .map((role, index) => {
@@ -160,6 +227,9 @@ function renderRolesPanel() {
 function rerollRoles() {
   ensureNamesLength(state.playerCount);
   state.roles = createRoles(state.playerCount);
+  state.panelCode = generatePanelCode();
+  state.panelUnlocked = false;
+  panelCodeInput.value = "";
   renderCards();
   renderRolesPanel();
 }
@@ -174,13 +244,41 @@ shuffleBtn.addEventListener("click", () => {
   rerollRoles();
 });
 
-toggleRolesBtn.addEventListener("click", () => {
-  state.showRoles = !state.showRoles;
+activeRolesBtn.addEventListener("click", () => {
+  state.activeRoles = !state.activeRoles;
+  renderCards();
   renderRolesPanel();
+});
+
+unlockPanelBtn.addEventListener("click", () => {
+  if (state.panelUnlocked) {
+    state.panelUnlocked = false;
+    panelCodeInput.value = "";
+    renderRolesPanel();
+    return;
+  }
+
+  if (panelCodeInput.value === state.panelCode) {
+    state.panelUnlocked = true;
+    renderRolesPanel();
+    return;
+  }
+
+  panelMessage.textContent = "Codigo incorrecto. Solo los vecinos pueden abrir este panel.";
+  panelCodeInput.value = "";
+  panelCodeInput.focus();
+});
+
+panelCodeInput.addEventListener("input", (event) => {
+  event.target.value = event.target.value.replace(/\D/g, "").slice(0, 4);
+});
+
+panelCodeInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    unlockPanelBtn.click();
+  }
 });
 
 buildSelectOptions();
 ensureNamesLength(state.playerCount);
-state.roles = createRoles(state.playerCount);
-renderCards();
-renderRolesPanel();
+rerollRoles();
